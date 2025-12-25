@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Meri Pyari Si Jaan 🎄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:linear-gradient(to bottom,#071a33,#0b2a4a,#071a33);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ---------- SNOW ---------- */
+.snow span{
+  position:fixed;
+  top:-10px;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  opacity:0.8;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+/* ---------- SECTIONS ---------- */
+section{
+  min-height:100vh;
+  padding:70px 12%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+/* ---------- HERO ---------- */
+.hero-title{
+  font-family:'Great Vibes',cursive;
+  font-size:60px;
+  color:#ffd700;
+  text-align:center;
+  text-shadow:0 0 30px rgba(255,215,0,0.9);
+  animation:glow 2.5s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 15px #ffd700;}
+  to{text-shadow:0 0 35px #fff1a8;}
+}
+
+.hero-sub{
+  text-align:center;
+  margin-top:12px;
+  font-size:18px;
+  opacity:0.9;
+}
+
+/* ---------- DIVIDER ---------- */
+.divider{
+  width:120px;
+  height:3px;
+  background:#ffd700;
+  margin:25px auto;
+  border-radius:10px;
+  box-shadow:0 0 15px #ffd700;
+}
+
+/* ---------- SANTA ---------- */
+.santa{
+  text-align:center;
+  font-size:75px;
+  margin:25px 0;
+  animation:bounce 2s infinite;
+}
+@keyframes bounce{
+  50%{transform:translateY(-14px);}
+}
+
+/* ---------- LETTER ---------- */
+.letter{
+  font-size:18px;
+  line-height:2;
+  text-align:justify;
+  margin-top:30px;
+}
+.letter span{
+  color:#ffd700;
+  font-weight:600;
+}
+
+/* ---------- BUTTON ---------- */
+.center{
+  text-align:center;
+  margin-top:45px;
+}
+button{
+  padding:16px 38px;
+  font-size:17px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(45deg,#ffd700,#fff1a8);
+  color:#071a33;
+  cursor:pointer;
+  box-shadow:0 0 30px rgba(255,215,0,0.8);
+  transition:0.3s;
+}
+button:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 45px rgba(255,215,0,1);
+}
+
+/* ---------- SECOND SECTION ---------- */
+.soft-box{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+  border-radius:25px;
+  padding:35px;
+  box-shadow:0 0 40px rgba(255,215,0,0.25);
+}
+
+/* ---------- FOOT ---------- */
+.footer{
+  text-align:center;
+  padding:25px;
+  font-size:14px;
+  opacity:0.85;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="msuic.mp3">
+</audio>
+
+<!-- SNOW -->
+<div class="snow" id="snow"></div>
+
+<!-- ===== SECTION 1 : HERO ===== -->
+<section>
+  <div class="hero-title">Meri Pyari Si Jaan ❄️</div>
+  <div class="hero-sub">A Christmas story written only for you 🎄</div>
+
+  <div class="divider"></div>
+
+  <div class="santa">🎅✨🎁</div>
+
+  <div class="letter">
+    Meri <span>Ruhi</span>,  
+    <br><br>
+    Jab December ki thandi hawa chalti hai ❄️  
+    aur snow dheere dheere zameen ko choo leti hai,  
+    tab mujhe tum yaad aati ho…  
+    bilkul waise hi, jaise Christmas ke bina Santa adhoora lagta hai.  
+    <br><br>
+    Is website ka har color,  
+    har snowflake,  
+    har line —  
+    sirf <span>tumhare liye</span> hai 💙  
+  </div>
+
+  <div class="center">
+    <button onclick="startExperience()">Start the Magic ✨</button>
+  </div>
+</section>
+
+<!-- ===== SECTION 2 : FEELINGS ===== -->
+<section>
+  <div class="soft-box">
+    <div class="letter">
+      Tum meri life ka woh hissa ho  
+      jahan shor khatam hota hai  
+      aur sukoon shuru hota hai 🤍  
+      <br><br>
+      Agar main Santa hoon,  
+      toh meri sabse pyaari wish <span>tum ho</span>.  
+      <br><br>
+      Aur agar tum muskura do,  
+      toh samajh lena —  
+      mera Christmas successful ho gaya 🎄✨  
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  With endless love 💙  
+  <br>— Your Santa (Nitin) 🎅
+</div>
+
+<script>
+function startExperience(){
+  document.getElementById("music").play();
+  window.location.href="1.html";
+}
+
+/* Snow Generator */
+const snow=document.getElementById("snow");
+for(let i=0;i<120;i++){
+  let s=document.createElement("span");
+  s.style.left=Math.random()*100+"%";
+  s.style.animationDuration=(Math.random()*5+6)+"s";
+  s.style.opacity=Math.random();
+  snow.appendChild(s);
+}
+</script>
+
+</body>
+</html>

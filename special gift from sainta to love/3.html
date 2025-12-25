@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forever Winter Promise ❄️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  background: radial-gradient(circle at top,#0b1a33,#071a33);
+  color:#fff;
+  overflow:hidden;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  position:relative;
+}
+
+/* Snow */
+.snow span{
+  position:fixed;
+  top:-10px;
+  width:5px;
+  height:5px;
+  background:white;
+  border-radius:50%;
+  opacity:0.8;
+  animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(110vh);}}
+
+/* Stars */
+.star{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:gold;
+  border-radius:50%;
+  opacity:0.9;
+  animation:twinkle linear infinite;
+}
+@keyframes twinkle{
+  0%,100%{opacity:0.5;}
+  50%{opacity:1;}
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  width:15px;
+  height:15px;
+  background:pink;
+  transform:rotate(45deg);
+  border-radius:5px 5px 0 0;
+  animation:floatUp linear infinite;
+  opacity:0.8;
+}
+.heart::before, .heart::after{
+  content:"";
+  position:absolute;
+  width:15px;
+  height:15px;
+  background:pink;
+  border-radius:50%;
+}
+.heart::before{top:-7px;left:0;}
+.heart::after{left:-7px;top:0;}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(45deg);}
+  100%{transform:translateY(-100vh) rotate(45deg);}
+}
+
+/* Message Box */
+.message{
+  font-family:'Great Vibes',cursive;
+  font-size:28px;
+  color:#ffd700;
+  max-width:80%;
+  line-height:1.6;
+  text-shadow:0 0 20px #ffd700;
+  margin:20px;
+}
+
+/* Final Line */
+.final{
+  font-size:24px;
+  color:#ffb6c1;
+  margin-top:30px;
+  text-shadow:0 0 15px #ffb6c1;
+  animation:fadeIn 3s forwards;
+  opacity:0;
+}
+@keyframes fadeIn{to{opacity:1;}}
+</style>
+</head>
+<body>
+
+<!-- Music -->
+<audio id="music" loop autoplay>
+  <source src="music.mp3">
+</audio>
+
+<!-- Snow -->
+<div class="snow" id="snow"></div>
+
+<!-- Stars -->
+<div id="stars"></div>
+
+<!-- Floating Hearts -->
+<div id="hearts"></div>
+
+<!-- Final Message -->
+<div class="message">
+  Merii Pyari Si Jaan ❤️ <br>
+  Tum meri zindagi ka sabse beautiful magic ho.<br>
+  Tumhari smile se meri duniya roshan hoti hai ✨<br>
+  Har pal tumhare saath priceless lagta hai ❄️<br>
+  Tum meri Christmas ki sabse pyari gift ho 🎄💖
+</div>
+
+<div class="final">From your Santa, always 💙</div>
+
+<script>
+// Snow
+const snow=document.getElementById("snow");
+for(let i=0;i<120;i++){
+  let s=document.createElement("span");
+  s.style.left=Math.random()*100+"%";
+  s.style.animationDuration=(Math.random()*5+6)+"s";
+  s.style.opacity=Math.random();
+  snow.appendChild(s);
+}
+
+// Stars
+const starsContainer=document.getElementById("stars");
+for(let i=0;i<50;i++){
+  let s=document.createElement("div");
+  s.classList.add("star");
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*50+'%';
+  s.style.width=(Math.random()*3+1)+'px';
+  s.style.height=s.style.width;
+  s.style.animationDuration=(Math.random()*2+2)+'s';
+  starsContainer.appendChild(s);
+}
+
+// Hearts
+const heartsContainer=document.getElementById("hearts");
+for(let i=0;i<20;i++){
+  let h=document.createElement("div");
+  h.classList.add("heart");
+  h.style.left=Math.random()*100+'%';
+  h.style.animationDuration=(Math.random()*5+5)+'s';
+  heartsContainer.appendChild(h);
+}
+</script>
+
+</body>
+</html>
